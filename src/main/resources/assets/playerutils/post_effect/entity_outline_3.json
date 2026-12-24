@@ -1,0 +1,74 @@
+{
+  "targets": {
+    "swap": {},
+    "dilated": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "playerutils:post/dilate_x",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:entity_outline"
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "OutlineConfig": [
+          {
+            "name": "Radius",
+            "type": "int",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "playerutils:post/dilate_y",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "output": "dilated",
+      "uniforms": {
+        "OutlineConfig": [
+          {
+            "name": "Radius",
+            "type": "int",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "playerutils:post/outline_edge",
+      "inputs": [
+        {
+          "sampler_name": "Dilated",
+          "target": "dilated"
+        },
+        {
+          "sampler_name": "Mask",
+          "target": "minecraft:entity_outline"
+        }
+      ],
+      "output": "swap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "playerutils:post/outline_copy",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "output": "minecraft:entity_outline"
+    }
+  ]
+}

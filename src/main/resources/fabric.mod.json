@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "playerutils",
+  "version": "${version}",
+  "name": "Player Utilities",
+  "description": "Client-side player glow and quick /invsee. Only use where these features are allowed.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.playerutils.PlayerUtilsClient"]
+  },
+  "mixins": ["playerutils.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
